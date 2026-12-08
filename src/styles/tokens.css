@@ -1,0 +1,77 @@
+/* ==========================================================================
+   ScieneWiki Design Tokens — Calibrated Contrast & DESIGN.md Palette
+   ========================================================================== */
+
+:root {
+  /* Brand & Discipline Accents (Default: Chemistry) */
+  --colors-primary: #00d992;
+  --colors-primary-soft: #2fd6a1;
+  --colors-primary-deep: #10b981;
+  --colors-primary-rgb: 0, 217, 146;
+  --colors-on-primary: #0c1210;
+  --colors-physics: #38bdf8;
+  --colors-astronomy: #f472b6;
+
+  /* Surface — Low-contrast dark layering */
+  --colors-canvas: #101010;
+  --colors-surface: #151515;
+  --colors-canvas-soft: #1b1b1b;
+  --colors-hairline: rgba(255, 255, 255, 0.08);
+  --colors-hairline-strong: rgba(255, 255, 255, 0.15);
+
+  /* Text — Softened contrast for comfortable long-form reading */
+  --colors-ink: #e4e4e7;
+  --colors-ink-strong: #f4f4f5;
+  --colors-body: #a1a1aa;
+  --colors-mute: #71717a;
+  --colors-canvas-text-soft: #d4d4d8;
+
+  /* Decorative & Elevation */
+  --divider-dashed: 1px dashed rgba(255, 255, 255, 0.1);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+  /* Typography Families */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'SF Mono', 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing System */
+  --spacing-xxs: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+  --spacing-4xl: 40px;
+  --spacing-5xl: 48px;
+  --spacing-6xl: 64px;
+
+  /* Border Radius Scale */
+  --rounded-xs: 4px;
+  --rounded-sm: 6px;
+  --rounded-md: 8px;
+  --rounded-pill: 9999px;
+
+  /* Layout */
+  --container-max: 1280px;
+}
+
+/* Dynamic Whole-Site Discipline Themes */
+:root[data-theme='physics'],
+[data-theme='physics'] {
+  --colors-primary: #38bdf8;
+  --colors-primary-soft: #60a5fa;
+  --colors-primary-deep: #0284c7;
+  --colors-primary-rgb: 56, 189, 248;
+  --colors-on-primary: #08121a;
+}
+
+:root[data-theme='astronomy'],
+[data-theme='astronomy'] {
+  --colors-primary: #f472b6;
+  --colors-primary-soft: #f9a8d4;
+  --colors-primary-deep: #db2777;
+  --colors-primary-rgb: 244, 114, 182;
+  --colors-on-primary: #1a0b13;
+}
