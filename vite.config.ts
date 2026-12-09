@@ -3,4 +3,14 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  server: {
+    host: true,
+    port: 5173,
+    allowedHosts: ['fawe.io.vn', '.fawe.io.vn'],
+  },
+  preview: {
+    host: true,
+    port: 5173,
+    allowedHosts: ['fawe.io.vn', '.fawe.io.vn'],
+  },
 })
