@@ -6,11 +6,11 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
-    allowedHosts: ['fawe.id.vn', '.fawe.id.vn'],
+    allowedHosts: ['sciencewiki.fawe.id.vn', '.fawe.id.vn'],
   },
   preview: {
     host: true,
     port: 5173,
-    allowedHosts: ['fawe.id.vn', '.fawe.id.vn'],
+    allowedHosts: ['sciencewiki.fawe.id.vn', '.fawe.id.vn'],
   },
 })

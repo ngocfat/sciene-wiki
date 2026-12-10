@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import type { ScienceArticle } from '../data/scienceArticles';
 import type { SavedRecord } from '../types/science';
 import { HydrogenBondDiagram } from './HydrogenBondDiagram';
+import { EntropySimulator } from './EntropySimulator';
 import { TranslatedText } from './TranslatedText';
 
 interface ArticlePageProps {
@@ -92,11 +93,38 @@ export function ArticlePage({
 
       {/* Interactive Scientific Diagram */}
       {article.diagramType === 'hydrogen-bond' && <HydrogenBondDiagram />}
+      {article.diagramType === 'entropy' && <EntropySimulator />}
+
+      {/* Quick Jump Table of Contents for Long Monographs */}
+      {article.sections.length >= 6 && (
+        <nav className="surface-card" aria-label="Article table of contents">
+          <p className="eyebrow-mono" style={{ marginBottom: '10px' }}>
+            {t(`MỤC LỤC (${article.sections.length} PHẦN)`, `CONTENTS (${article.sections.length} SECTIONS)`)}
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '6px' }}>
+            {article.sections.map((sec) => (
+              <a
+                key={sec.id}
+                href={`#sec-${sec.id}`}
+                className="toc-link"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document
+                    .getElementById(`sec-${sec.id}`)
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+              >
+                <TranslatedText text={sec.heading} />
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
 
       {/* Long-form Editorial Body */}
       <div className="article-prose">
         {article.sections.map((sec) => (
-          <section key={sec.id} className="article-section">
+          <section key={sec.id} id={`sec-${sec.id}`} className="article-section" style={{ scrollMarginTop: '84px' }}>
             <h2 className="display-md article-h2">
               <TranslatedText text={sec.heading} />
             </h2>

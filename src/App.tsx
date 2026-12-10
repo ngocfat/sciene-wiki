@@ -54,10 +54,11 @@ export function App() {
     savedCount
   } = useLearningVault();
 
-  const currentTheme: ScienceDiscipline =
-    !activeArticleId && activeElementNumber === null && activeTab === 'concepts'
-      ? activeTheme
-      : 'chemistry';
+  const currentTheme: ScienceDiscipline = activeArticleId
+    ? SCIENCE_ARTICLES[activeArticleId]?.discipline ?? 'chemistry'
+    : activeElementNumber === null && activeTab === 'concepts'
+    ? activeTheme
+    : 'chemistry';
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', currentTheme);
@@ -186,6 +187,7 @@ export function App() {
                 getConceptRecord={getConceptRecord}
                 onToggleBookmark={toggleConceptBookmark}
                 onSaveNote={saveConceptNote}
+                onOpenArticle={handleOpenArticle}
                 onDisciplineChange={setActiveTheme}
               />
             )}

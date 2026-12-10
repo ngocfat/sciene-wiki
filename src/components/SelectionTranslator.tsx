@@ -42,8 +42,10 @@ export function SelectionTranslator() {
 
       const isVietnamese = /[à-ỹÀ-Ỹ]/.test(text);
       const entry = lookupScienceTerm(text);
-      const x = Math.min(window.innerWidth - 320, Math.max(12, rect.left));
-      const y = Math.min(window.innerHeight - 160, rect.bottom + 8);
+      const popW = Math.min(296, window.innerWidth - 24);
+      const x = Math.min(window.innerWidth - popW - 12, Math.max(12, rect.left));
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const y = spaceBelow < 160 ? Math.max(12, rect.top - 140) : rect.bottom + 8;
 
       if (entry) {
         setSelection({
@@ -157,10 +159,7 @@ export function SelectionTranslator() {
         </>
       ) : (
         <p className="caption">
-          {t(
-            'Không thể kết nối dịch tự động lúc này.',
-            'Unable to fetch translation right now.'
-          )}
+          {t('Không thể dịch lúc này.', 'Translation unavailable.')}
         </p>
       )}
     </div>

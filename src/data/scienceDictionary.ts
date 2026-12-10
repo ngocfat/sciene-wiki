@@ -112,7 +112,6 @@ const CORE_SCIENCE_TERMS: DictionaryEntry[] = [
   { word: 'tritium', ipa: '/ˈtrɪtiəm/', pos: 'n', vi: 'Triti (đồng vị ³H phóng xạ)' },
   { word: 'heavy water', ipa: '/ˈhevi ˈwɔːtər/', pos: 'n', vi: 'nước nặng (D₂O)' },
   { word: 'inflammable air', ipa: '/ɪnˈflæməbl er/', pos: 'n', vi: 'không khí dễ cháy (tên gọi cổ của Hydro)' },
-  { word: 'active recall', ipa: '/ˈæktɪv rɪˈkɔːl/', pos: 'n', vi: 'gợi nhớ chủ động' },
   { word: 'ignition', ipa: '/ɪɡˈnɪʃn/', pos: 'n', vi: 'sự đánh lửa / kích hoạt phản ứng' },
   { word: 'dynamo', ipa: '/ˈdaɪnəməʊ/', pos: 'n', vi: 'cơ chế phát điện từ trường (bên trong lõi hành tinh)' },
   { word: 'paradox', ipa: '/ˈpærədɒks/', pos: 'n', vi: 'nghịch lý' },
@@ -175,7 +174,7 @@ for (const el of ALL_ELEMENTS) {
   const keyVi = el.nameVi.toLowerCase();
   const entry: DictionaryEntry = {
     word: el.nameEn,
-    pos: `Nguyên tố Z=${el.number}`,
+    pos: `Z=${el.number}`,
     vi: `${el.nameVi} (${el.symbol})`,
     example: el.keyFact
   };

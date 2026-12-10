@@ -44,7 +44,7 @@ export function LearningVault({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `scienewiki-saved-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `scienewiki-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -56,8 +56,8 @@ export function LearningVault({
     const ok = onImportJson(text);
     setImportMessage(
       ok
-        ? 'Đã khôi phục dữ liệu đã lưu thành công.'
-        : 'Tệp JSON không hợp lệ, vui lòng kiểm tra lại.'
+        ? t('Đã khôi phục dữ liệu thành công.', 'Backup restored successfully.')
+        : t('Tệp sao lưu không hợp lệ, vui lòng kiểm tra lại.', 'Invalid backup file. Please check and try again.')
     );
     setTimeout(() => setImportMessage(null), 3000);
     e.target.value = '';
@@ -75,14 +75,14 @@ export function LearningVault({
 
         <div className="vault-backup-actions">
           <button type="button" className="btn-secondary" onClick={handleDownloadBackup}>
-            {t('Xuất sao lưu (.json)', 'Export backup (.json)')}
+            {t('Xuất dữ liệu', 'Export data')}
           </button>
           <button
             type="button"
             className="btn-secondary"
             onClick={() => fileInputRef.current?.click()}
           >
-            {t('Nhập sao lưu', 'Import backup')}
+            {t('Nhập dữ liệu', 'Import data')}
           </button>
           <input
             ref={fileInputRef}
@@ -121,7 +121,10 @@ export function LearningVault({
         savedElements.length === 0 ? (
           <div className="surface-card">
             <p className="body-md">
-              Bạn chưa lưu hoặc ghi chú nguyên tố nào. Mở <strong>Bảng tuần hoàn</strong>, chọn một nguyên tố bất kỳ và nhấn <strong>Lưu mục này</strong>.
+              {t(
+                'Bạn chưa lưu hoặc ghi chú nguyên tố nào. Hãy mở Bảng tuần hoàn, chọn một nguyên tố bất kỳ và nhấn Lưu trang này.',
+                'No saved elements yet. Open the Periodic Table, select any element, and click Save page.'
+              )}
             </p>
           </div>
         ) : (
@@ -151,7 +154,7 @@ export function LearningVault({
                     style={{ marginTop: '12px', paddingLeft: 0, alignSelf: 'flex-start' }}
                     onClick={() => onInspectElement(el)}
                   >
-                    Mở chi tiết →
+                    {t('Mở chi tiết →', 'Open details →')}
                   </button>
                 </div>
               );
@@ -161,7 +164,10 @@ export function LearningVault({
       ) : savedConcepts.length === 0 ? (
         <div className="surface-card">
           <p className="body-md">
-            Chưa có bài viết nào được lưu. Khám phá mục <strong>Kiến thức cốt lõi</strong> để lưu lại các chủ đề bạn quan tâm.
+            {t(
+              'Chưa có bài viết nào được lưu. Khám phá mục Kiến thức cốt lõi để lưu lại các chủ đề bạn quan tâm.',
+              'No saved articles yet. Explore Core Concepts to bookmark topics you want to revisit.'
+            )}
           </p>
         </div>
       ) : (
@@ -170,9 +176,11 @@ export function LearningVault({
             const rec = conceptRecords[c.id];
             return (
               <div key={c.id} className="surface-card vault-item">
-                <span className="caption mono">{c.eyebrow}</span>
+                <span className="caption mono">
+                  {lang === 'en' ? c.eyebrowEn : c.eyebrow}
+                </span>
                 <h3 className="display-sm" style={{ marginTop: '6px' }}>
-                  {c.title}
+                  {lang === 'en' ? c.titleEn : c.title}
                 </h3>
                 {rec.note.trim() && (
                   <p className="body-sm vault-note">{rec.note}</p>
@@ -183,7 +191,7 @@ export function LearningVault({
                   style={{ marginTop: '12px', paddingLeft: 0, alignSelf: 'flex-start' }}
                   onClick={onGoToConcepts}
                 >
-                  Đọc lại bài →
+                  {t('Đọc lại bài →', 'Read article →')}
                 </button>
               </div>
             );

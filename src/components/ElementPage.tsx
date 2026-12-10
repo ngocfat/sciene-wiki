@@ -164,7 +164,7 @@ export function ElementPage({
           {
             id: 'facts' as ElementTab,
             label: t(
-              `Nghịch lý & Facts (${extras.facts.length})`,
+              `Nghịch lý & Sự thật (${extras.facts.length})`,
               `Paradoxes & Facts (${extras.facts.length})`
             )
           }
@@ -664,7 +664,7 @@ export function ElementPage({
                     <div className="chapter-deeplink">
                       <div>
                         <span className="caption mono" style={{ color: 'var(--colors-primary-soft)' }}>
-                          {t('CHUYÊN ĐỀ RIÊNG', 'DEDICATED FEATURE')}
+                          {t('ĐỌC THÊM', 'FURTHER READING')}
                         </span>
                         <p className="body-sm" style={{ marginTop: '4px', color: 'var(--colors-ink)' }}>
                           <TranslatedText text={ch.deepLink.teaser} />
@@ -724,7 +724,7 @@ export function ElementPage({
         </div>
       )}
 
-      {/* TAB 4: VERITASIUM-STYLE PARADOXES & FACTS */}
+      {/* TAB 4: PARADOXES & FACTS */}
       {activeTab === 'facts' && extras && (
         <div className="elpage-tab-content">
           <div>
@@ -841,7 +841,7 @@ export function ElementPage({
               )}
             </p>
             <span className="caption mono">
-              {noteSavedTick ? t('Đã lưu', 'Saved') : t('Tự động lưu trên trình duyệt', 'Auto-saved locally')}
+              {noteSavedTick ? t('Đã lưu', 'Saved') : t('Tự động lưu', 'Auto-saved')}
             </span>
           </div>
           <textarea

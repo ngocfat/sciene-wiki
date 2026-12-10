@@ -95,6 +95,37 @@ export const SCIENCE_CONCEPTS: ScienceConcept[] = [
 
   // PHYSICS CONCEPTS
   {
+    id: 'phys-entropy',
+    discipline: 'physics',
+    articleId: 'entropy',
+    eyebrow: 'VẬT LÝ · NHIỆT ĐỘNG LỰC HỌC & VŨ TRỤ',
+    eyebrowEn: 'PHYSICS · THERMODYNAMICS & COSMOLOGY',
+    title: 'Entropy: Mũi tên Thời gian, Thông tin & Số phận Vũ trụ',
+    titleEn: 'Entropy: The Arrow of Time, Information & Fate of the Universe',
+    summary:
+      'Tại sao thời gian chỉ chảy về phía trước, sự sống tồn tại nhờ đâu, và phương trình khắc trên bia mộ Boltzmann nối liền cơ học lượng tử, hố đen và khoa học máy tính ra sao?',
+    summaryEn:
+      'Why does time flow in only one direction, what truly powers life, and how does Boltzmann’s equation link quantum mechanics, black holes, and computer science?',
+    formula: 'S = k_B · ln(W)   |   ΔS_vũ_trụ ≥ 0   |   S_BH = k_B c³ A / (4 G ħ)',
+    formulaEn: 'S = k_B · ln(W)   |   ΔS_universe ≥ 0   |   S_BH = k_B c³ A / (4 G ħ)',
+    keyPoints: [
+      'Entropy không đơn giản là "bừa bộn" — nó đo số lượng vi trạng thái (W) và mức độ phân tán năng lượng của một hệ vật lý.',
+      'Định luật II (ΔS ≥ 0) là định luật cơ bản duy nhất mang tính bất đối xứng thời gian, tạo nên Mũi tên Thời gian.',
+      'Từ Ác quỷ Maxwell & Nguyên lý Landauer đến Entropy Hố đen Bekenstein–Hawking, Entropy cho thấy Thông tin chính là Vật lý.'
+    ],
+    keyPointsEn: [
+      'Entropy is not merely "messiness" — it measures the number of microscopic arrangements (W) and energy dispersal.',
+      'The Second Law (ΔS ≥ 0) is the only fundamental law with a built-in direction, creating the Arrow of Time.',
+      'From Maxwell’s Demon and Landauer’s Principle to Bekenstein–Hawking black hole entropy, Entropy reveals that Information is physical.'
+    ],
+    deepDive:
+      'Độ phức tạp của vũ trụ — từ các ngôi sao, đại dương đến ý thức con người — không nở rộ ở Entropy = 0 hay ở Cái chết Nhiệt, mà tồn tại đúng trên sườn dốc nơi Entropy đang tăng lên. Mở chuyên luận đầy đủ 10 chương bên dưới kèm mô phỏng khí Boltzmann trực tiếp.',
+    deepDiveEn:
+      'Cosmic complexity — from stars and oceans to conscious minds — blooms neither at zero entropy nor at heat death, but right along the slope where entropy rises. Open the full 10-chapter lecture below with an interactive Boltzmann gas simulator.',
+    relatedTerms: ['Boltzmann', 'Mũi tên thời gian', 'Ác quỷ Maxwell', 'Nguyên lý Landauer', 'Hố đen'],
+    relatedTermsEn: ['Boltzmann', 'Arrow of Time', 'Maxwell’s Demon', 'Landauer’s Principle', 'Black Hole Entropy']
+  },
+  {
     id: 'phys-quantum-atom',
     discipline: 'physics',
     eyebrow: 'VẬT LÝ · LƯỢNG TỬ',

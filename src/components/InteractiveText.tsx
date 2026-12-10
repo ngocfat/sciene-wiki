@@ -79,8 +79,10 @@ export function InteractiveText({ text, mode = 'auto' }: InteractiveTextProps) {
 
   const openForElement = (target: HTMLElement, entry: DictionaryEntry, displayWord: string) => {
     const rect = target.getBoundingClientRect();
-    const x = Math.min(window.innerWidth - 310, Math.max(12, rect.left));
-    const y = rect.bottom + 8;
+    const popW = Math.min(296, window.innerWidth - 24);
+    const x = Math.min(window.innerWidth - popW - 12, Math.max(12, rect.left));
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const y = spaceBelow < 160 ? Math.max(12, rect.top - 140) : rect.bottom + 8;
     setPopover({ entry, displayWord, x, y });
   };
 

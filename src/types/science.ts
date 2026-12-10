@@ -48,6 +48,7 @@ export type ScienceDiscipline = 'chemistry' | 'physics' | 'astronomy';
 export interface ScienceConcept {
   id: string;
   discipline: ScienceDiscipline;
+  articleId?: string;
   title: string;
   titleEn: string;
   eyebrow: string;

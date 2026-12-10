@@ -79,14 +79,14 @@ export function Navbar({ activeTab, onSelectTab, savedCount }: NavbarProps) {
               className={`btn-secondary audio-toggle-btn ${audioOn ? 'active' : ''}`}
               onClick={toggleCosmicAudio}
               title={t(
-                'Bật/tắt âm thanh nền vũ trụ hư vô',
-                'Toggle cosmic void ambient sound'
+                'Bật hoặc tắt âm thanh nền không gian',
+                'Toggle ambient space audio'
               )}
-              aria-label={t('Âm thanh vũ trụ', 'Space audio')}
+              aria-label={t('Âm thanh nền', 'Ambient audio')}
             >
               {audioOn ? <Volume2 size={14} /> : <VolumeX size={14} />}
               <span className="audio-label">
-                {audioOn ? t('Vũ trụ: Bật', 'Void: On') : t('Âm thanh', 'Space')}
+                {audioOn ? t('Âm thanh: Bật', 'Audio: On') : t('Âm thanh', 'Audio')}
               </span>
             </button>
             {audioOn && (

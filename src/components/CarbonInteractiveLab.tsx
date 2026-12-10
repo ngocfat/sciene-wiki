@@ -111,12 +111,12 @@ export function CarbonInteractiveLab() {
         </div>
 
         <div className="lab-readout">
-          <div style={{ display: 'grid', gridTemplateColumns: '180px 1fr', gap: '20px', alignItems: 'center' }}>
-            <div style={{ borderRadius: '6px', overflow: 'hidden', aspectRatio: '4 / 3', backgroundColor: '#0b0b0b' }}>
+          <div className="allotrope-readout-grid">
+            <div className="allotrope-img-box">
               <img
                 src={activeAllotrope.imageSrc}
                 alt={lang === 'en' ? activeAllotrope.nameEn : activeAllotrope.nameVi}
-                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                className="allotrope-img"
               />
             </div>
             <div>

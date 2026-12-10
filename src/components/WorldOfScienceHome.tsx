@@ -4,6 +4,7 @@ import { ALL_ELEMENTS } from '../data/elements';
 import { useLanguage } from '../context/LanguageContext';
 import { BohrModel } from './BohrModel';
 import { InteractiveText } from './InteractiveText';
+import { ScienceBackdrop } from './ScienceBackdrop';
 import type { ActiveTab } from './Navbar';
 import type { ScienceDiscipline } from '../types/science';
 
@@ -29,7 +30,8 @@ export function WorldOfScienceHome({
     <div className="home-view">
       {/* Interactive Hero: World of Science */}
       <section className="home-hero">
-        <div className="container home-hero-grid">
+        <ScienceBackdrop />
+        <div className="container home-hero-grid" style={{ position: 'relative', zIndex: 1 }}>
           <div className="home-hero-copy">
             <p className="eyebrow-mono">
               {t('THẾ GIỚI KHOA HỌC · SCIENEWIKI', 'WORLD OF SCIENCE · SCIENEWIKI')}
@@ -43,7 +45,7 @@ export function WorldOfScienceHome({
             </h1>
             <p className="body-lg home-desc">
               {lang === 'en' ? (
-                <InteractiveText text="An interactive science encyclopedia for Chemistry, Physics, and Astronomy. Hover or click any term to see its Vietnamese translation and pronunciation." />
+                <InteractiveText text="An interactive science encyclopedia covering Chemistry, Physics, and Astronomy. Explore the nature of matter, atomic structure, and the universe." />
               ) : (
                 'Bách khoa khoa học tương tác về Hóa học, Vật lý và Thiên văn học. Tra cứu sâu bản chất vật chất, cấu trúc nguyên tử và lưu lại những trang kiến thức bạn tâm đắc.'
               )}

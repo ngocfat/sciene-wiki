@@ -152,6 +152,11 @@ export function PeriodicTable({
         )}
       </div>
 
+      {/* Mobile horizontal swipe hint */}
+      <p className="caption mono ptable-mobile-hint">
+        {t('← Vuốt ngang để xem đầy đủ 18 cột →', '← Swipe horizontally to explore all 18 groups →')}
+      </p>
+
       {/* 18-Column Periodic Grid */}
       <div className="ptable-scroll">
         <div className="ptable-grid" role="grid" aria-label="Periodic table">

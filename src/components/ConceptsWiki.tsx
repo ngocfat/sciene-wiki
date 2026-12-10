@@ -16,6 +16,7 @@ interface ConceptsWikiProps {
   getConceptRecord: (id: string) => SavedRecord;
   onToggleBookmark: (id: string) => void;
   onSaveNote: (id: string, note: string) => void;
+  onOpenArticle?: (articleId: string) => void;
   onDisciplineChange?: (discipline: ScienceDiscipline) => void;
 }
 
@@ -30,6 +31,7 @@ export function ConceptsWiki({
   getConceptRecord,
   onToggleBookmark,
   onSaveNote,
+  onOpenArticle,
   onDisciplineChange
 }: ConceptsWikiProps) {
   const { lang, t } = useLanguage();
@@ -207,6 +209,31 @@ export function ConceptsWiki({
                 mode={textMode}
               />
             </p>
+
+            {activeConcept.articleId && onOpenArticle && (
+              <div className="chapter-deeplink" style={{ marginTop: '20px' }}>
+                <div>
+                  <span className="caption mono" style={{ color: 'var(--colors-primary-soft)' }}>
+                    {t('CHUYÊN LUẬN TOÀN TẬP · 10 CHƯƠNG + MÔ PHỎNG', 'FULL LECTURE · 10 CHAPTERS + SIMULATOR')}
+                  </span>
+                  <p className="body-sm" style={{ marginTop: '4px', color: 'var(--colors-ink)' }}>
+                    {t(
+                      'Mở bài diễn thuyết chi tiết nhất kèm mô phỏng khuếch tán khí Boltzmann trực tiếp.',
+                      'Open the full 10-chapter lecture with an interactive Boltzmann gas diffusion simulator.'
+                    )}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  style={{ flexShrink: 0 }}
+                  onClick={() => onOpenArticle(activeConcept.articleId!)}
+                >
+                  {t('Đọc chuyên luận đầy đủ →', 'Read full lecture →')}
+                </button>
+              </div>
+            )}
+
             <p className="caption" style={{ marginTop: '14px' }}>
               {t('Từ khóa liên quan:', 'Related terms:')}{' '}
               <span className="mono" style={{ color: 'var(--colors-body)' }}>

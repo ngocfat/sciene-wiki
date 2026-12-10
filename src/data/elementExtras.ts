@@ -1,4 +1,4 @@
-export interface VeritasiumFact {
+export interface ScienceFact {
   id: string;
   tag: string;
   question: string;
@@ -24,7 +24,7 @@ export interface ElementGalleryItem {
 
 export interface ElementExtras {
   elementNumber: number;
-  facts: VeritasiumFact[];
+  facts: ScienceFact[];
   research: ResearchMilestone[];
   gallery: ElementGalleryItem[];
 }
